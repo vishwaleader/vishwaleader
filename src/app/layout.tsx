@@ -20,9 +20,9 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Vishwa Leader | Dr. B. R. Ambedkar International Awards 2026",
+  title: "Vishwa Leader | Dr. B. R. Ambedkar International Awards 2028",
   description:
-    "Vishwa Leader Techmedia Private Limited — Dr. B. R. Ambedkar International Awards 2026. Academic Conference, Business Summit & Award Ceremony. London, UK | September 18–20, 2026.",
+    "Vishwa Leader Techmedia Private Limited — Dr. B. R. Ambedkar International Awards 2028. The Next Chapter of a Global Legacy Begins. Dates & Venues to Be Announced Soon.",
   alternates: {
     canonical: "https://vishwaleader.com",
   },
@@ -44,24 +44,24 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://www.vishwaleader.com",
     siteName: "Vishwa Leader",
-    title: "Vishwa Leader | Dr. B. R. Ambedkar International Awards 2026",
+    title: "Vishwa Leader | Dr. B. R. Ambedkar International Awards 2028",
     description:
-      "Dr. B. R. Ambedkar International Awards 2026 — Academic Conference at SOAS, Business Summit & Award Ceremony at Greenwood Theatre, King's College London. September 18–20, 2026.",
+      "Vishwa Leader Dr. B. R. Ambedkar International Awards 2028 — The Next Chapter of a Global Legacy Begins. Dates & Venues to Be Announced Soon.",
     images: [
       {
         url: "https://www.vishwaleader.com/assets/images/og-card.png",
         width: 1024,
         height: 1024,
-        alt: "Vishwa Leader — Dr. B. R. Ambedkar International Awards 2026, London",
+        alt: "Vishwa Leader — Dr. B. R. Ambedkar International Awards 2028",
       },
     ],
     locale: "en_GB",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vishwa Leader | Dr. B. R. Ambedkar International Awards 2026",
+    title: "Vishwa Leader | Dr. B. R. Ambedkar International Awards 2028",
     description:
-      "Academic Conference, Business Summit & Award Ceremony. London, UK | September 18–20, 2026.",
+      "The Next Chapter of a Global Legacy Begins. Dates & Venues to Be Announced Soon.",
     images: ["https://www.vishwaleader.com/assets/images/og-card.png"],
   },
   verification: {

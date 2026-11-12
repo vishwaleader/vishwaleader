@@ -140,12 +140,12 @@ export default function SiteHeader() {
 
                     {/* Desktop Navigation */}
                     <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
-                        <Link href="/mission" className="hover:text-brandBlue transition-colors font-bold text-slate-800">Mission</Link>
-                        <Link href="/#about" className="hover:text-brandBlue transition-colors">Corporate</Link>
-                        <Link href="/pricing" className="hover:text-brandBlue transition-colors">Pricing</Link>
+                        <Link href="/mission" className="hover:text-brandBlue transition-colors font-bold text-slate-800">The Vision</Link>
+                        <Link href="/#about" className="hover:text-brandBlue transition-colors">About Us</Link>
+                        <Link href="/pricing" className="hover:text-brandBlue transition-colors">Plans & Fees</Link>
                         <div className="relative group/nav">
                             <button className="hover:text-brandBlue transition-colors flex items-center gap-1">
-                                Events 2026 <i className="fa-solid fa-chevron-down text-[10px]"></i>
+                                Global Stage <i className="fa-solid fa-chevron-down text-[10px]"></i>
                             </button>
                             <div className="absolute top-full left-0 pt-2 w-56 hidden group-hover/nav:block z-50">
                                 <div className="bg-white border border-slate-200 rounded-xl shadow-xl p-2">
@@ -158,10 +158,10 @@ export default function SiteHeader() {
                                 </div>
                             </div>
                         </div>
-                        <Link href="/gallery" className="hover:text-brandBlue transition-colors">Gallery</Link>
-                        <Link href="/archives" className="hover:text-brandBlue transition-colors">Archive</Link>
-                        <Link href="/#networks" className="hover:text-brandBlue transition-colors">Networks</Link>
-                        <Link href="/organizers" className="hover:text-brandBlue transition-colors">Organizers</Link>
+                        <Link href="/gallery" className="hover:text-brandBlue transition-colors">Spotlight</Link>
+                        <Link href="/archives" className="hover:text-brandBlue transition-colors">Our Legacy</Link>
+                        <Link href="/#networks" className="hover:text-brandBlue transition-colors">Global Connect</Link>
+                        <Link href="/organizers" className="hover:text-brandBlue transition-colors">Leadership</Link>
 
 
 
@@ -169,7 +169,7 @@ export default function SiteHeader() {
                         {!user ? (
                         <div id="nav-login-links">
                             <Link href="/auth/member" className="text-brandBlue hover:text-brandBlue/80 transition-colors font-bold text-sm flex items-center gap-1">
-                                <i className="fa-solid fa-right-to-bracket text-xs"></i> Login/SignIn
+                                <i className="fa-solid fa-right-to-bracket text-xs"></i> Join Us
                             </Link>
                         </div>
                         ) : (
@@ -280,11 +280,11 @@ export default function SiteHeader() {
                     className="md:hidden overflow-hidden border-t border-slate-200"
                 >
                     <nav className="flex flex-col py-4 px-4 gap-4 text-sm font-semibold text-slate-600 bg-white shadow-inner max-h-[80vh] overflow-y-auto">
-                        <Link href="/mission" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-brandBlue transition-colors font-bold text-slate-800">Mission</Link>
-                        <Link href="/#about" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-brandBlue transition-colors">Corporate</Link>
-                        <Link href="/pricing" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-brandBlue transition-colors">Pricing</Link>
+                        <Link href="/mission" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-brandBlue transition-colors font-bold text-slate-800">The Vision</Link>
+                        <Link href="/#about" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-brandBlue transition-colors">About Us</Link>
+                        <Link href="/pricing" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-brandBlue transition-colors">Plans & Fees</Link>
                         <div className="flex flex-col gap-2">
-                            <span className="font-bold text-slate-800 flex items-center gap-1">Events 2026 <i className="fa-solid fa-chevron-down text-[10px]"></i></span>
+                            <span className="font-bold text-slate-800 flex items-center gap-1">Global Stage <i className="fa-solid fa-chevron-down text-[10px]"></i></span>
                             <div className="flex flex-col gap-3 pl-4 border-l-2 border-slate-100 mt-1">
                                 <Link href="/call-for-papers" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-brandBlue transition-colors">International Conference</Link>
                                 <Link href="/business-summit" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-brandBlue transition-colors">Business Summit</Link>
@@ -294,10 +294,10 @@ export default function SiteHeader() {
                                 <Link href="/advertise" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-brandBlue transition-colors">Advertise with Us</Link>
                             </div>
                         </div>
-                        <Link href="/gallery" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-brandBlue transition-colors">Gallery</Link>
-                        <Link href="/archives" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-brandBlue transition-colors">Archive</Link>
-                        <Link href="/#networks" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-brandBlue transition-colors">Networks</Link>
-                        <Link href="/organizers" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-brandBlue transition-colors">Organizers</Link>
+                        <Link href="/gallery" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-brandBlue transition-colors">Spotlight</Link>
+                        <Link href="/archives" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-brandBlue transition-colors">Our Legacy</Link>
+                        <Link href="/#networks" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-brandBlue transition-colors">Global Connect</Link>
+                        <Link href="/organizers" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-brandBlue transition-colors">Leadership</Link>
                         
 
                         
@@ -327,7 +327,7 @@ export default function SiteHeader() {
                         {!user ? (
                             <div className="pt-4 border-t border-slate-100">
                                 <Link href="/auth/member" onClick={() => setIsMobileMenuOpen(false)} className="text-brandBlue hover:text-brandBlue/80 transition-colors font-bold flex items-center gap-2">
-                                    <i className="fa-solid fa-right-to-bracket"></i> Login/SignIn
+                                    <i className="fa-solid fa-right-to-bracket"></i> Join Us
                                 </Link>
                             </div>
                         ) : (

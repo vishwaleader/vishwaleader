@@ -76,6 +76,24 @@ export default function GalleryPage() {
         {/* Gallery Image Grid */}
         <main className="flex-grow w-full pb-32 pt-16">
           <section className="max-w-7xl mx-auto px-6">
+            {/* London 2026 Shortlist Notice Banner */}
+            <div className="mb-12 bg-amber-50 border border-amber-200/80 rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-4 text-amber-950 shadow-sm">
+                <div className="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-700 flex items-center justify-center shrink-0 text-xl border border-amber-500/30">
+                    <i className="fa-solid fa-camera-retro"></i>
+                </div>
+                <div className="text-center sm:text-left space-y-1">
+                    <div className="flex items-center justify-center sm:justify-start gap-2">
+                        <span className="text-[10px] font-black uppercase tracking-wider bg-amber-200/80 text-amber-900 px-2.5 py-0.5 rounded">
+                            Official Update
+                        </span>
+                        <span className="text-xs font-bold text-amber-900">London 2026 Gallery Shortlist</span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-amber-950 leading-relaxed font-medium">
+                        The London 2026 photographs are currently being shortlisted. We will share the selected photographs shortly for uploading to the website.
+                    </p>
+                </div>
+            </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
               {galleryItems.map((item, idx) => (
                 <motion.div 

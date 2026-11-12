@@ -14,7 +14,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { motion } from "framer-motion";
 import NetworkBackground from "@/components/NetworkBackground";
 import AdPlaceholder from "@/components/AdPlaceholder";
-import UnifiedSchedule from "@/components/UnifiedSchedule";
+import MovingPhotoGallery from "@/components/MovingPhotoGallery";
 
 const magazineCoversList = [
   { src: '1001702539.jpg', title: '1001702539', date: '1001702539' },
@@ -273,26 +273,41 @@ export default function HomeClientPage() {
                 transition={{ duration: 0.8, ease: "easeOut" }}
                 className="lg:col-span-7 space-y-6"
             >
-                <div className="inline-flex items-center gap-2 border border-emerald-500/40 bg-emerald-500/10 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide text-emerald-400">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                    <span data-field="hero.location">London, UK</span> • SEPTEMBER 18-20, 2026 (SUCCESSFULLY CONCLUDED)
+                <div className="inline-flex items-center gap-2 border border-amber-500/40 bg-amber-500/10 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide text-amber-300">
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span>UPCOMING EVENTS – 2028</span> • <span>Dates and venue to be announced soon.</span>
                 </div>
-                <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-tight tracking-tight text-white">
-                    <span data-field="hero.title"><span translate="no" className="notranslate">Vishwa Leader</span> Dr. B. R. Ambedkar International Awards 2026</span>
-                </h1>
+                <div className="space-y-2">
+                    <div className="flex flex-wrap items-center gap-2 text-amber-400 font-black tracking-widest text-xs sm:text-sm uppercase">
+                        <span>Season II – The Journey Continues.</span>
+                        <span className="text-amber-500/60">•</span>
+                        <span className="text-slate-300 font-bold">The Next Chapter of a Global Legacy Begins.</span>
+                    </div>
+                    <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-tight tracking-tight text-white">
+                        <span data-field="hero.title"><span translate="no" className="notranslate">Vishwa Leader</span> Dr. B. R. Ambedkar International Awards 2028</span>
+                    </h1>
+                </div>
                 <p className="text-slate-300 text-base md:text-lg leading-relaxed max-w-2xl font-normal" data-field="hero.description">
-                    The 2026 London International Events have successfully concluded! On the 135th Birth Anniversary of Dr. B. R. Ambedkar, global leaders, scholars, and awardees gathered in London to honor exceptional contributions to social justice, equality, and human rights. 🎉
+                    Following the monumental conclusion of London 2026, Season II commences to honor extraordinary global leaders, scholars, and activists for social justice and equality. <strong className="text-white font-semibold">Dates and venue to be announced soon.</strong>
                 </p>
+
+                {/* Status notice acknowledging London 2026 */}
+                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-slate-300 flex flex-col sm:flex-row sm:items-center gap-3">
+                    <span className="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-black uppercase tracking-wider shrink-0 w-fit">
+                        London 2026: Successfully Concluded
+                    </span>
+                    <span className="text-slate-400">Full event proceedings, awardees &amp; archival records preserved below in Our Legacy.</span>
+                </div>
                 
                 {/* CTA buttons for the main sections */}
-                <div className="flex flex-col sm:flex-row flex-wrap gap-4 pt-4 w-full">
-                    <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} id="btn-abstract" data-field="announcements.abstractLink" href="#conference-details" onClick={(e: any) => handleSmoothScroll(e, 'conference-details')} className="w-full sm:w-auto bg-brandBlue text-white font-bold px-6 py-4 rounded hover:bg-brandBlue/90 active:scale-[0.98] text-xs tracking-wider uppercase text-center transition-all shadow-md flex items-center justify-center gap-2">
-                        <i className="fa-solid fa-graduation-cap"></i> Conference Overview
+                <div className="flex flex-col sm:flex-row flex-wrap gap-4 pt-2 w-full">
+                    <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} id="btn-opportunities" href="#opportunities" onClick={(e: any) => handleSmoothScroll(e, 'opportunities')} className="w-full sm:w-auto bg-amber-500 text-brandDark font-extrabold px-6 py-4 rounded hover:bg-amber-400 active:scale-[0.98] text-xs tracking-wider uppercase text-center transition-all shadow-md flex items-center justify-center gap-2">
+                        <i className="fa-solid fa-bell"></i> Opportunities Opening Soon
                     </motion.a>
-                    <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} id="btn-business" data-field="announcements.businessLink" href="#business-summit" onClick={(e: any) => handleSmoothScroll(e, 'business-summit')} className="w-full sm:w-auto bg-amber-500 text-brandDark font-bold px-6 py-4 rounded hover:bg-amber-400 active:scale-[0.98] text-xs tracking-wider uppercase text-center transition-all shadow-md flex items-center justify-center gap-2">
-                        <i className="fa-solid fa-briefcase"></i> Business Summit
+                    <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} id="btn-schedule" href="#schedule" onClick={(e: any) => handleSmoothScroll(e, 'schedule')} className="w-full sm:w-auto bg-brandBlue text-white font-bold px-6 py-4 rounded hover:bg-brandBlue/90 active:scale-[0.98] text-xs tracking-wider uppercase text-center transition-all shadow-md flex items-center justify-center gap-2">
+                        <i className="fa-solid fa-clock-rotate-left"></i> London 2026 Archive
                     </motion.a>
-                    <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} id="btn-nomination" data-field="announcements.awardLink" href="#awards" onClick={(e: any) => handleSmoothScroll(e, 'awards')} className="w-full sm:w-auto border border-amber-400/50 text-amber-300 bg-amber-500/10 font-bold px-6 py-4 rounded hover:bg-amber-500/20 active:scale-[0.98] text-xs tracking-wider uppercase text-center transition-all shadow-sm flex items-center justify-center gap-2">
+                    <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} id="btn-nomination" href="#awards" onClick={(e: any) => handleSmoothScroll(e, 'awards')} className="w-full sm:w-auto border border-amber-400/50 text-amber-300 bg-amber-500/10 font-bold px-6 py-4 rounded hover:bg-amber-500/20 active:scale-[0.98] text-xs tracking-wider uppercase text-center transition-all shadow-sm flex items-center justify-center gap-2">
                         <i className="fa-solid fa-trophy text-amber-400"></i> View 2026 Awardees
                     </motion.a>
                 </div>
@@ -312,49 +327,286 @@ export default function HomeClientPage() {
 
                     <div className="flex justify-between items-start border-b border-slate-800 pb-4 mb-4">
                         <div>
-                            <span className="text-[10px] font-bold tracking-widest text-amber-400 uppercase">Grand Celebration</span>
-                            <h3 className="font-display text-lg font-bold text-white mt-0.5 uppercase tracking-tight">Ambedkar Awards 2026</h3>
-                            <p className="text-xs text-slate-400 font-medium">SOAS University & London Forums</p>
+                            <span className="text-[10px] font-bold tracking-widest text-amber-400 uppercase">Upcoming Events – 2028</span>
+                            <h3 className="font-display text-lg font-bold text-white mt-0.5 uppercase tracking-tight">Ambedkar Awards 2028</h3>
+                            <p className="text-xs text-amber-300 font-semibold">Season II – The Journey Continues.</p>
+                            <p className="text-[11px] text-slate-400 mt-0.5">Dates and venue to be announced soon.</p>
                         </div>
-                        <span className="bg-brandBlue/20 text-white border border-brandBlue/30 text-[10px] font-bold px-2.5 py-1 rounded">London, UK</span>
+                        <span className="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold px-2.5 py-1 rounded">Season II</span>
                     </div>
 
                     <div className="space-y-4 py-2 text-sm text-slate-200">
-                        {/* Day 1 */}
+                        {/* Day 1 Pillar */}
                         <div className="flex items-start gap-3 border-b border-slate-800/60 pb-3">
                             <span className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-amber-400 shrink-0"><i className="fa-solid fa-graduation-cap text-xs"></i></span>
                             <div>
-                                <p className="text-[10px] text-slate-400 font-bold uppercase">Day 1 — Sept 18, 2026</p>
-                                <p className="font-semibold text-white">Academic Conference</p>
-                                <p className="text-xs text-slate-400">Brunei Gallery Lecture Theatre, SOAS University of London</p>
+                                <div className="flex items-center gap-2">
+                                    <p className="text-[10px] text-amber-400 font-bold uppercase">Academic Forum</p>
+                                    <span className="text-[9px] bg-white/10 text-slate-300 px-1.5 py-0.2 rounded font-mono">TBA</span>
+                                </div>
+                                <p className="font-semibold text-white">International Academic Conference 2028</p>
+                                <p className="text-xs text-slate-400">Call for Abstracts &amp; Research Presentations • Host Venue to Be Announced Soon</p>
                             </div>
                         </div>
-                        {/* Day 2 */}
+                        {/* Day 2 Pillar */}
                         <div className="flex items-start gap-3 border-b border-slate-800/60 pb-3">
                             <span className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-amber-400 shrink-0"><i className="fa-solid fa-briefcase text-xs"></i></span>
                             <div>
-                                <p className="text-[10px] text-slate-400 font-bold uppercase">Day 2 — Sept 19, 2026</p>
-                                <p className="font-semibold text-white">Business Summit</p>
-                                <p className="text-xs text-slate-400">Atrium Hotel Banquet Suite LHR, London</p>
+                                <div className="flex items-center gap-2">
+                                    <p className="text-[10px] text-amber-400 font-bold uppercase">Business &amp; Trade</p>
+                                    <span className="text-[9px] bg-white/10 text-slate-300 px-1.5 py-0.2 rounded font-mono">TBA</span>
+                                </div>
+                                <p className="font-semibold text-white">Global Diaspora Business Summit 2028</p>
+                                <p className="text-xs text-slate-400">Trade Partnerships, Investment Panels &amp; Social Enterprise Forums</p>
                             </div>
                         </div>
-                        {/* Day 3 */}
+                        {/* Day 3 Pillar */}
                         <div className="flex items-start gap-3">
                             <span className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-amber-400 shrink-0"><i className="fa-solid fa-trophy text-xs"></i></span>
                             <div>
-                                <p className="text-[10px] text-slate-400 font-bold uppercase">Day 3 — Sept 20, 2026</p>
-                                <p className="font-semibold text-white">Awards & Cultural Ceremony</p>
-                                <p className="text-xs text-slate-400">Greenwood Theatre, Guys Campus, King's College, London</p>
+                                <div className="flex items-center gap-2">
+                                    <p className="text-[10px] text-amber-400 font-bold uppercase">Gala &amp; Honors</p>
+                                    <span className="text-[9px] bg-white/10 text-slate-300 px-1.5 py-0.2 rounded font-mono">TBA</span>
+                                </div>
+                                <p className="font-semibold text-white">Awards &amp; Cultural Ceremony 2028</p>
+                                <p className="text-xs text-slate-400">Global Social Justice Honors &amp; Cultural Celebrations</p>
                             </div>
                         </div>
                     </div>
 
                     <div className="mt-6 pt-4 border-t border-slate-800 text-xs text-slate-400 flex justify-between items-center">
                         <span><strong>Director:</strong> Shirish B. Ramteke</span>
-                        <a href="#events" className="text-amber-400 font-bold hover:underline">Timeline &rarr;</a>
+                        <a href="#opportunities" className="text-amber-400 font-bold hover:underline">Opportunities &rarr;</a>
                     </div>
                 </div>
             </motion.div>
+        </div>
+    </section>
+
+    {/* Opportunities Opening Soon Section */}
+    <section id="opportunities" className="py-20 md:py-24 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-white border-b border-slate-800 relative overflow-hidden">
+        {/* Glow Effects */}
+        <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[140px] pointer-events-none"></div>
+        <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-brandBlue/15 rounded-full blur-[140px] pointer-events-none"></div>
+
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+            <motion.div 
+                initial={{ opacity: 0, y: 20 }} 
+                whileInView={{ opacity: 1, y: 0 }} 
+                viewport={{ once: true }} 
+                transition={{ duration: 0.6 }} 
+                className="text-center max-w-3xl mx-auto mb-16 space-y-4"
+            >
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-black uppercase tracking-widest">
+                    <i className="fa-solid fa-sparkles text-amber-400"></i> Edition 2028
+                </div>
+                <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white uppercase">
+                    OPPORTUNITIES OPENING SOON
+                </h2>
+                <p className="text-slate-400 text-sm md:text-base leading-relaxed">
+                    Be part of Season II of our global movement. Key application and participation tracks for the <strong>Vishwa Leader Dr. B. R. Ambedkar International Awards 2028</strong>{' '}will be launching shortly. Dates and venue to be announced soon.
+                </p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {/* 1. Award Nominations & Applications */}
+                <motion.div 
+                    initial={{ opacity: 0, y: 30 }} 
+                    whileInView={{ opacity: 1, y: 0 }} 
+                    viewport={{ once: true }} 
+                    transition={{ duration: 0.5, delay: 0.05 }}
+                    className="relative bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-amber-400/60 hover:shadow-xl hover:shadow-amber-500/10 transition-all group"
+                >
+                    <div className="space-y-4">
+                        <div className="flex justify-between items-start">
+                            <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                                <i className="fa-solid fa-trophy"></i>
+                            </div>
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-400/15 text-amber-300 border border-amber-400/40 animate-pulse">
+                                <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                                COMING SOON
+                            </span>
+                        </div>
+                        <div>
+                            <h3 className="font-display text-lg font-bold text-white group-hover:text-amber-300 transition-colors">
+                                Award Nominations &amp; Applications
+                            </h3>
+                            <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+                                Self-nominations and institutional recommendations for leaders excelling in social justice, human rights, education, and global humanitarian services.
+                            </p>
+                        </div>
+                    </div>
+                    <div className="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 font-medium">
+                        <span className="text-[11px] text-amber-400/90 font-bold">2028 Awards Category</span>
+                        <span className="text-[10px] font-bold text-amber-300 uppercase">COMING SOON</span>
+                    </div>
+                </motion.div>
+
+                {/* 2. Article Submissions */}
+                <motion.div 
+                    initial={{ opacity: 0, y: 30 }} 
+                    whileInView={{ opacity: 1, y: 0 }} 
+                    viewport={{ once: true }} 
+                    transition={{ duration: 0.5, delay: 0.1 }}
+                    className="relative bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-brandBlue/60 hover:shadow-xl hover:shadow-brandBlue/10 transition-all group"
+                >
+                    <div className="space-y-4">
+                        <div className="flex justify-between items-start">
+                            <div className="w-12 h-12 rounded-xl bg-brandBlue/10 border border-brandBlue/20 text-brandBlue flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                                <i className="fa-solid fa-file-pen"></i>
+                            </div>
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-400/15 text-amber-300 border border-amber-400/40 animate-pulse">
+                                <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                                COMING SOON
+                            </span>
+                        </div>
+                        <div>
+                            <h3 className="font-display text-lg font-bold text-white group-hover:text-blue-300 transition-colors">
+                                Article Submissions
+                            </h3>
+                            <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+                                Scholarly papers, constitutional research essays, and commemorative souvenir publications reflecting Dr. B. R. Ambedkar&apos;s vision for global equality.
+                            </p>
+                        </div>
+                    </div>
+                    <div className="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 font-medium">
+                        <span className="text-[11px] text-blue-400/90 font-bold">Academic &amp; Souvenir</span>
+                        <span className="text-[10px] font-bold text-amber-300 uppercase">COMING SOON</span>
+                    </div>
+                </motion.div>
+
+                {/* 3. Conference Paper Submissions */}
+                <motion.div 
+                    initial={{ opacity: 0, y: 30 }} 
+                    whileInView={{ opacity: 1, y: 0 }} 
+                    viewport={{ once: true }} 
+                    transition={{ duration: 0.5, delay: 0.15 }}
+                    className="relative bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-cyan-500/60 hover:shadow-xl hover:shadow-cyan-500/10 transition-all group"
+                >
+                    <div className="space-y-4">
+                        <div className="flex justify-between items-start">
+                            <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                                <i className="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-400/15 text-amber-300 border border-amber-400/40 animate-pulse">
+                                <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                                COMING SOON
+                            </span>
+                        </div>
+                        <div>
+                            <h3 className="font-display text-lg font-bold text-white group-hover:text-cyan-300 transition-colors">
+                                Conference Paper Submissions
+                            </h3>
+                            <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+                                Research abstracts, academic panel proposals, and peer-reviewed papers exploring democratic institutions, constitutional rights, and social justice.
+                            </p>
+                        </div>
+                    </div>
+                    <div className="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 font-medium">
+                        <span className="text-[11px] text-cyan-400/90 font-bold">Academic Conference</span>
+                        <span className="text-[10px] font-bold text-amber-300 uppercase">COMING SOON</span>
+                    </div>
+                </motion.div>
+
+                {/* 4. Business Proposals */}
+                <motion.div 
+                    initial={{ opacity: 0, y: 30 }} 
+                    whileInView={{ opacity: 1, y: 0 }} 
+                    viewport={{ once: true }} 
+                    transition={{ duration: 0.5, delay: 0.2 }}
+                    className="relative bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-emerald-500/60 hover:shadow-xl hover:shadow-emerald-500/10 transition-all group"
+                >
+                    <div className="space-y-4">
+                        <div className="flex justify-between items-start">
+                            <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                                <i className="fa-solid fa-briefcase"></i>
+                            </div>
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-400/15 text-amber-300 border border-amber-400/40 animate-pulse">
+                                <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                                COMING SOON
+                            </span>
+                        </div>
+                        <div>
+                            <h3 className="font-display text-lg font-bold text-white group-hover:text-emerald-300 transition-colors">
+                                Business Proposals
+                            </h3>
+                            <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+                                Corporate sponsorships, diaspora trade partnerships, and international business collaboration proposals for the 2028 Business Summit.
+                            </p>
+                        </div>
+                    </div>
+                    <div className="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 font-medium">
+                        <span className="text-[11px] text-emerald-400/90 font-bold">Trade &amp; Sponsorships</span>
+                        <span className="text-[10px] font-bold text-amber-300 uppercase">COMING SOON</span>
+                    </div>
+                </motion.div>
+
+                {/* 5. Registrations */}
+                <motion.div 
+                    initial={{ opacity: 0, y: 30 }} 
+                    whileInView={{ opacity: 1, y: 0 }} 
+                    viewport={{ once: true }} 
+                    transition={{ duration: 0.5, delay: 0.25 }}
+                    className="relative bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-purple-500/60 hover:shadow-xl hover:shadow-purple-500/10 transition-all group"
+                >
+                    <div className="space-y-4">
+                        <div className="flex justify-between items-start">
+                            <div className="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                                <i className="fa-solid fa-ticket"></i>
+                            </div>
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-400/15 text-amber-300 border border-amber-400/40 animate-pulse">
+                                <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                                COMING SOON
+                            </span>
+                        </div>
+                        <div>
+                            <h3 className="font-display text-lg font-bold text-white group-hover:text-purple-300 transition-colors">
+                                Registrations
+                            </h3>
+                            <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+                                Early-bird delegate registrations, VIP guest passes, and academic attendee admissions for the 2028 multi-day international schedule.
+                            </p>
+                        </div>
+                    </div>
+                    <div className="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 font-medium">
+                        <span className="text-[11px] text-purple-400/90 font-bold">Delegate Passes</span>
+                        <span className="text-[10px] font-bold text-amber-300 uppercase">COMING SOON</span>
+                    </div>
+                </motion.div>
+
+                {/* 6. Collaboration Opportunities */}
+                <motion.div 
+                    initial={{ opacity: 0, y: 30 }} 
+                    whileInView={{ opacity: 1, y: 0 }} 
+                    viewport={{ once: true }} 
+                    transition={{ duration: 0.5, delay: 0.3 }}
+                    className="relative bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-rose-500/60 hover:shadow-xl hover:shadow-rose-500/10 transition-all group"
+                >
+                    <div className="space-y-4">
+                        <div className="flex justify-between items-start">
+                            <div className="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                                <i className="fa-solid fa-handshake"></i>
+                            </div>
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-400/15 text-amber-300 border border-amber-400/40 animate-pulse">
+                                <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                                COMING SOON
+                            </span>
+                        </div>
+                        <div>
+                            <h3 className="font-display text-lg font-bold text-white group-hover:text-rose-300 transition-colors">
+                                Collaboration Opportunities
+                            </h3>
+                            <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+                                Strategic alliances with international organizations, universities, human rights bodies, and diaspora foundations to co-host and endorse 2028 programs.
+                            </p>
+                        </div>
+                    </div>
+                    <div className="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 font-medium">
+                        <span className="text-[11px] text-rose-400/90 font-bold">Global Alliances</span>
+                        <span className="text-[10px] font-bold text-amber-300 uppercase">COMING SOON</span>
+                    </div>
+                </motion.div>
+            </div>
         </div>
     </section>
 
@@ -383,6 +635,9 @@ export default function HomeClientPage() {
             </motion.div>
         </div>
     </section>
+
+    {/* Moving Event Photo Gallery Section */}
+    <MovingPhotoGallery />
 
     {/* Magazine Covers Train Ticker Section */}
     <section className="bg-slate-950 py-16 overflow-hidden border-b border-slate-900">
@@ -528,13 +783,40 @@ export default function HomeClientPage() {
     {/* Calling for Articles / SOAS Conference Section */}
     <section id="schedule" className="py-20 md:py-24 bg-slate-50 border-b border-slate-200/60">
         <div className="max-w-7xl mx-auto px-6">
-            {/* Event Schedule Header */}
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="max-w-3xl mb-12 space-y-4 text-center mx-auto">
-                <span className="text-xs font-bold tracking-widest text-brandBlue uppercase">Event Schedule</span>
-                <h2 className="font-display text-3xl md:text-4xl font-black tracking-tight text-slate-900">Three-Day London Event Schedule</h2>
-                <p className="text-slate-500 leading-relaxed text-sm">
-                    Overview of the main academic, business, and award events taking place in London from September 18th to September 20th, 2026.
+            {/* Event Schedule & Archive Header */}
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="max-w-3xl mb-10 space-y-4 text-center mx-auto">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 text-xs font-black uppercase tracking-widest">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    Past Events / Archive • Successfully Concluded
+                </div>
+                <h2 className="font-display text-3xl md:text-4xl font-black tracking-tight text-slate-900">London 2026 Proceedings &amp; Event Archive</h2>
+                <p className="text-slate-600 leading-relaxed text-sm">
+                    The London 2026 International Events (September 18–20, 2026) have <strong>Successfully Concluded</strong>. All archival schedules, conference panels at SOAS University of London, Business Summit proceedings, and Dr. Ambedkar International Award recognitions are preserved below.
                 </p>
+            </motion.div>
+
+            {/* Photo Shortlist Notice Banner */}
+            <motion.div 
+                initial={{ opacity: 0, y: 15 }} 
+                whileInView={{ opacity: 1, y: 0 }} 
+                viewport={{ once: true }} 
+                transition={{ duration: 0.5 }}
+                className="max-w-4xl mx-auto mb-12 bg-amber-50 border border-amber-200/80 rounded-2xl p-5 md:p-6 flex flex-col sm:flex-row items-center gap-4 text-amber-950 shadow-sm"
+            >
+                <div className="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-700 flex items-center justify-center shrink-0 text-xl border border-amber-500/30">
+                    <i className="fa-solid fa-camera-retro"></i>
+                </div>
+                <div className="text-center sm:text-left space-y-1">
+                    <div className="flex items-center justify-center sm:justify-start gap-2">
+                        <span className="text-[10px] font-black uppercase tracking-wider bg-amber-200/80 text-amber-900 px-2.5 py-0.5 rounded">
+                            Notice
+                        </span>
+                        <span className="text-xs font-bold text-amber-900">London 2026 Event Media</span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-amber-950 leading-relaxed font-medium">
+                        The London 2026 photographs are currently being shortlisted. We will share the selected photographs shortly for uploading to the website.
+                    </p>
+                </div>
             </motion.div>
 
             {/* Timeline / Cards Layout */}
@@ -544,7 +826,10 @@ export default function HomeClientPage() {
                     <div>
                         <div className="p-6 bg-brandDark text-white flex justify-between items-center">
                             <span className="text-xs font-black tracking-widest text-amber-400 uppercase">DAY 1</span>
-                            <span className="bg-brandBlue text-white text-[10px] font-bold px-2 py-0.5 rounded" data-field="events.event1_date">18 Sept 2026</span>
+                            <div className="flex items-center gap-1.5">
+                                <span className="bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded uppercase">Concluded</span>
+                                <span className="bg-brandBlue text-white text-[10px] font-bold px-2 py-0.5 rounded" data-field="events.event1_date">18 Sept 2026</span>
+                            </div>
                         </div>
                         <div className="p-6 space-y-4">
                             <h3 className="font-display font-black text-slate-800 text-lg uppercase leading-tight" data-field="events.event1_name">International Academic Conference</h3>
@@ -556,12 +841,9 @@ export default function HomeClientPage() {
                             </p>
                         </div>
                     </div>
-                    <div className="p-6 pt-0 space-y-2">
-                        <a data-field="announcements.abstractLink" href="/call-for-papers" className="block text-center bg-slate-900 text-white hover:bg-slate-800 font-bold py-3 rounded text-xs uppercase tracking-wider transition-all shadow-xs">
+                    <div className="p-6 pt-0">
+                        <a data-field="announcements.abstractLink" href="/call-for-papers" className="block text-center bg-slate-900 text-white hover:bg-slate-800 font-bold py-3.5 rounded text-xs uppercase tracking-wider transition-all shadow-xs">
                             View Day 1 Details (Completed)
-                        </a>
-                        <a href="/call-for-papers#schedule" className="block text-center border border-slate-250 text-slate-700 bg-slate-50 hover:bg-slate-100 font-bold py-2 rounded text-[11px] uppercase tracking-wider transition-all">
-                            <i className="fa-regular fa-clock mr-1 text-brandBlue"></i> 18th Sept Min-to-Min Schedule
                         </a>
                     </div>
                 </motion.div>
@@ -571,7 +853,10 @@ export default function HomeClientPage() {
                     <div>
                         <div className="p-6 bg-brandDark text-white flex justify-between items-center">
                             <span className="text-xs font-black tracking-widest text-amber-400 uppercase">DAY 2</span>
-                            <span className="bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded" data-field="events.event2_date">19 Sept 2026</span>
+                            <div className="flex items-center gap-1.5">
+                                <span className="bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded uppercase">Concluded</span>
+                                <span className="bg-emerald-700 text-white text-[10px] font-bold px-2 py-0.5 rounded" data-field="events.event2_date">19 Sept 2026</span>
+                            </div>
                         </div>
                         <div className="p-6 space-y-4">
                             <h3 className="font-display font-black text-slate-800 text-lg uppercase leading-tight" data-field="events.event2_name">International Business Summit</h3>
@@ -587,12 +872,9 @@ export default function HomeClientPage() {
                             </div>
                         </div>
                     </div>
-                    <div className="p-6 pt-0 space-y-2">
-                        <a data-field="announcements.businessLink" href="/business-summit" className="block text-center bg-slate-900 text-white hover:bg-slate-800 font-bold py-3 rounded text-xs uppercase tracking-wider transition-all shadow-xs">
+                    <div className="p-6 pt-0">
+                        <a data-field="announcements.businessLink" href="/business-summit" className="block text-center bg-slate-900 text-white hover:bg-slate-800 font-bold py-3.5 rounded text-xs uppercase tracking-wider transition-all shadow-xs">
                             View Day 2 Details (Completed)
-                        </a>
-                        <a href="/business-summit#schedule" className="block text-center border border-slate-250 text-slate-700 bg-slate-50 hover:bg-slate-100 font-bold py-2 rounded text-[11px] uppercase tracking-wider transition-all">
-                            <i className="fa-regular fa-clock mr-1 text-brandBlue"></i> 19th Sept Min-to-Min Schedule
                         </a>
                     </div>
                 </motion.div>
@@ -602,7 +884,10 @@ export default function HomeClientPage() {
                     <div>
                         <div className="p-6 bg-brandDark text-white flex justify-between items-center">
                             <span className="text-xs font-black tracking-widest text-amber-400 uppercase">DAY 3</span>
-                            <span className="bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded" data-field="events.event3_date">20 Sept 2026</span>
+                            <div className="flex items-center gap-1.5">
+                                <span className="bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded uppercase">Concluded</span>
+                                <span className="bg-emerald-700 text-white text-[10px] font-bold px-2 py-0.5 rounded" data-field="events.event3_date">20 Sept 2026</span>
+                            </div>
                         </div>
                         <div className="p-6 space-y-4">
                             <h3 className="font-display font-black text-slate-800 text-lg uppercase leading-tight" data-field="events.event3_name">International Award & Cultural Ceremony</h3>
@@ -618,21 +903,13 @@ export default function HomeClientPage() {
                             </div>
                         </div>
                     </div>
-                    <div className="p-6 pt-0 space-y-2">
-                        <a data-field="announcements.awardLink" href="/awards" className="block text-center bg-brandBlue text-white hover:bg-brandDark font-bold py-3 rounded text-xs uppercase tracking-wider transition-all shadow-xs">
+                    <div className="p-6 pt-0">
+                        <a data-field="announcements.awardLink" href="/awards" className="block text-center bg-brandBlue text-white hover:bg-brandDark font-bold py-3.5 rounded text-xs uppercase tracking-wider transition-all shadow-xs">
                             View 2026 Winners & Details
-                        </a>
-                        <a href="/awards#schedule" className="block text-center border border-slate-250 text-slate-700 bg-slate-50 hover:bg-slate-100 font-bold py-2 rounded text-[11px] uppercase tracking-wider transition-all">
-                            <i className="fa-regular fa-clock mr-1 text-brandBlue"></i> 20th Sept Min-to-Min Schedule
                         </a>
                     </div>
                 </motion.div>
             </div>
-
-            {/* Interactive 3-Day Minute-to-Minute Schedule Section */}
-            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-                <UnifiedSchedule />
-            </motion.div>
         </div>
     </section>
 

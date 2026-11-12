@@ -536,3 +536,66 @@ body {
   background: rgba(255, 255, 255, 0.4);
 }
 
+/* ==========================================================================
+   Ultrawide & Large Screen Responsive Architecture (32" & 34" Curved Displays)
+   ========================================================================== */
+@media (min-width: 1920px) {
+  .max-w-7xl {
+    max-width: 105rem; /* 1680px on 1080p full/QHD */
+  }
+  .max-w-6xl {
+    max-width: 90rem;
+  }
+  .max-w-5xl {
+    max-width: 80rem;
+  }
+  .max-w-4xl {
+    max-width: 68rem;
+  }
+}
+
+@media (min-width: 2560px) {
+  /* 32-inch 2K/4K Displays */
+  html {
+    font-size: 18px;
+  }
+  .max-w-7xl {
+    max-width: 126rem; /* 2268px */
+  }
+  .max-w-6xl {
+    max-width: 110rem;
+  }
+  .max-w-5xl {
+    max-width: 96rem;
+  }
+  .max-w-4xl {
+    max-width: 82rem;
+  }
+  .max-w-3xl {
+    max-width: 68rem;
+  }
+}
+
+@media (min-width: 3200px) {
+  /* 34-inch & Ultra-Wide Curved Displays (3440x1440px+) */
+  html {
+    font-size: 20px;
+  }
+  .max-w-7xl {
+    max-width: 152rem; /* 3040px */
+  }
+  .max-w-6xl {
+    max-width: 132rem;
+  }
+  .max-w-5xl {
+    max-width: 116rem;
+  }
+  .max-w-4xl {
+    max-width: 98rem;
+  }
+  .max-w-3xl {
+    max-width: 82rem;
+  }
+}
+
+
