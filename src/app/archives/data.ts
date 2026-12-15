@@ -1,4 +1,7 @@
 export const pdfDownloadsList = [
+    { file: 'ambedkar-awards-2028-brochure.pdf', title: 'Dr. Ambedkar International Awards 2028 Event Brochure', desc: 'Official Season II brochure covering our story, London 2026 milestone, Academic Conference, Business Summit, and Awards guidelines.', size: '520 KB' },
+    { file: 'ambedkar-awards-2028-a3-banner.pdf', title: 'Dr. Ambedkar International Awards 2028 A3 Event Banner', desc: 'High-resolution A3 print-ready event banner with official contact and Mumbai office details.', size: '10.2 MB' },
+    { file: 'mahaparinirvan-diwas-poster.pdf', title: 'Mahaparinirvan Diwas Tribute Poster (6 December)', desc: 'Commemorative tribute poster honouring Dr. Bhimrao Ramji Ambedkar — Architect of the Indian Constitution.', size: '220 KB' },
     { file: 'awards-circular-2026.pdf', title: 'Dr. Ambedkar International Awards May 2026 Circular', desc: 'Official circular detailing the 2026 awards ceremony, schedule, and delegation instructions.', size: '5.1 MB' },
     { file: 'nomination-form-2026.pdf', title: 'Application for Award Nominations', desc: 'Official form to nominate candidates for the Dr. B. R. Ambedkar International Awards in London.', size: '4.7 MB' },
     { file: 'business-prospectus-2026.pdf', title: 'International Business Summit Prospectus', desc: 'Sponsorship levels, business table structures, and executive networking pathways.', size: '1.4 MB' },

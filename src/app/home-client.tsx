@@ -13,6 +13,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { motion } from "framer-motion";
 import NetworkBackground from "@/components/NetworkBackground";
+import HeroGlobeCanvas from "@/components/HeroGlobeCanvas";
+import "@/components/hero-globe.css";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import MovingPhotoGallery from "@/components/MovingPhotoGallery";
 
@@ -256,130 +258,308 @@ export default function HomeClientPage() {
     
     
     {/* Main Hero Section */}
-    <section id="home" className="relative py-20 md:py-28 bg-brandDark text-white border-b border-slate-900 overflow-hidden">
-        
-        {/* 2D Network connecting dots background */}
-        <NetworkBackground />
-        
-        {/* Ambient radial glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brandBlue/20 rounded-full blur-[120px] pointer-events-none z-0"></div>
+    <section id="home" className="vl-hero">
+      {/* 3D Globe Canvas behind content */}
+      <HeroGlobeCanvas />
 
-        <div className="max-w-7xl mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Left Content */}
-            <motion.div 
-                initial={{ opacity: 0, y: 30 }}
+      <div className="hero-container">
+        {/* LEFT: Main Text & CTAs */}
+        <div className="hero-left">
+          <div className="vl-badge">
+            <span className="dot"></span>
+            UPCOMING EVENTS – 2028 • Dates and venue to be announced soon.
+          </div>
+
+          <div className="tagline">
+            SEASON II – THE JOURNEY CONTINUES <span>•</span> THE NEXT CHAPTER OF A GLOBAL LEGACY BEGINS.
+          </div>
+
+          <h1>
+            <span translate="no" className="notranslate">Vishwa Leader</span> Dr. B. R. Ambedkar <br />
+            <span className="highlight">International Awards 2028</span>
+          </h1>
+
+          <p className="description" data-field="hero.description">
+            Following the monumental conclusion of London 2026, Season II commences
+            to honor extraordinary global leaders, scholars, and activists for social justice
+            and equality. <strong>Dates and venue to be announced soon.</strong>
+          </p>
+
+          <div className="status-bar">
+            <span className="status-tag">LONDON 2026: SUCCESSFULLY CONCLUDED</span>
+            <span className="status-text">Full event proceedings, awardees &amp; archival records preserved below in Our Legacy.</span>
+          </div>
+
+          {/* Three buttons forced into a single straight line */}
+          <div className="button-group">
+            <a id="btn-opportunities" href="#opportunities" onClick={(e: any) => handleSmoothScroll(e, 'opportunities')} className="vl-btn vl-btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+              OPPORTUNITIES OPENING SOON
+            </a>
+            <a id="btn-schedule" href="#schedule" onClick={(e: any) => handleSmoothScroll(e, 'schedule')} className="vl-btn vl-btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              LONDON 2026 ARCHIVE
+            </a>
+            <a id="btn-nomination" href="#awards" onClick={(e: any) => handleSmoothScroll(e, 'awards')} className="vl-btn vl-btn-outline">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
+              VIEW 2026 AWARDEES
+            </a>
+          </div>
+        </div>
+
+        {/* RIGHT: Events Card */}
+        <div className="hero-right">
+          <div className="events-card">
+            <div className="card-header">
+              <div>
+                <div className="card-kicker">UPCOMING EVENTS – 2028</div>
+                <div className="card-title">AMBEDKAR AWARDS 2028</div>
+                <div className="card-subtitle">Season II – The Journey Continues.</div>
+                <div className="card-meta">Dates and venue to be announced soon.</div>
+              </div>
+              <div className="season-pill">Season II</div>
+            </div>
+
+            <div className="event-list">
+              <div className="event-item">
+                <div className="event-icon">🎓</div>
+                <div className="event-info">
+                  <div className="event-cat">ACADEMIC FORUM <span>TBA</span></div>
+                  <div className="event-name">International Academic Conference 2028</div>
+                  <div className="event-desc">Call for Abstracts &amp; Research Presentations • Host Venue to Be Announced Soon</div>
+                </div>
+              </div>
+
+              <div className="event-item">
+                <div className="event-icon">💼</div>
+                <div className="event-info">
+                  <div className="event-cat">BUSINESS &amp; TRADE <span>TBA</span></div>
+                  <div className="event-name">Global Diaspora Business Summit 2028</div>
+                  <div className="event-desc">Trade Partnerships, Investment Panels &amp; Social Enterprise Forums</div>
+                </div>
+              </div>
+
+              <div className="event-item">
+                <div className="event-icon">🏆</div>
+                <div className="event-info">
+                  <div className="event-cat">GALA &amp; HONORS <span>TBA</span></div>
+                  <div className="event-name">Awards &amp; Cultural Ceremony 2028</div>
+                  <div className="event-desc">Global Social Justice Honors &amp; Cultural Celebrations</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="card-footer">
+              <div className="director">Director: <strong>Shirish B. Ramteke</strong></div>
+              <a href="#opportunities" onClick={(e: any) => handleSmoothScroll(e, 'opportunities')} className="link">Opportunities &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Official 2028 Event Materials, Banner, Slides & Registration Section */}
+    <section id="event-materials" className="py-16 md:py-20 bg-slate-950 text-white border-b border-slate-800 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.8, ease: "easeOut" }}
-                className="lg:col-span-7 space-y-6"
+                transition={{ duration: 0.6 }}
+                className="text-center max-w-3xl mx-auto mb-12 space-y-3"
             >
-                <div className="inline-flex items-center gap-2 border border-amber-500/40 bg-amber-500/10 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide text-amber-300">
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
-                    <span>UPCOMING EVENTS – 2028</span> • <span>Dates and venue to be announced soon.</span>
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-xs font-black uppercase tracking-widest">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Registration Open • Official Downloads
                 </div>
-                <div className="space-y-2">
-                    <div className="flex flex-wrap items-center gap-2 text-amber-400 font-black tracking-widest text-xs sm:text-sm uppercase">
-                        <span>Season II – The Journey Continues.</span>
-                        <span className="text-amber-500/60">•</span>
-                        <span className="text-slate-300 font-bold">The Next Chapter of a Global Legacy Begins.</span>
-                    </div>
-                    <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-tight tracking-tight text-white">
-                        <span data-field="hero.title"><span translate="no" className="notranslate">Vishwa Leader</span> Dr. B. R. Ambedkar International Awards 2028</span>
-                    </h1>
-                </div>
-                <p className="text-slate-300 text-base md:text-lg leading-relaxed max-w-2xl font-normal" data-field="hero.description">
-                    Following the monumental conclusion of London 2026, Season II commences to honor extraordinary global leaders, scholars, and activists for social justice and equality. <strong className="text-white font-semibold">Dates and venue to be announced soon.</strong>
+                <h2 className="font-display text-3xl sm:text-4xl font-black tracking-tight text-white uppercase">
+                    Event Materials &amp; 2028 Registration
+                </h2>
+                <p className="text-slate-400 text-sm md:text-base leading-relaxed">
+                    Access the official 2028 Event Brochure, A3 Event Banner, London 2026 Key Moments Photo Slides, and register directly via the Google Form or QR code below.
                 </p>
-
-                {/* Status notice acknowledging London 2026 */}
-                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-slate-300 flex flex-col sm:flex-row sm:items-center gap-3">
-                    <span className="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-black uppercase tracking-wider shrink-0 w-fit">
-                        London 2026: Successfully Concluded
-                    </span>
-                    <span className="text-slate-400">Full event proceedings, awardees &amp; archival records preserved below in Our Legacy.</span>
-                </div>
-                
-                {/* CTA buttons for the main sections */}
-                <div className="flex flex-col sm:flex-row flex-wrap gap-4 pt-2 w-full">
-                    <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} id="btn-opportunities" href="#opportunities" onClick={(e: any) => handleSmoothScroll(e, 'opportunities')} className="w-full sm:w-auto bg-amber-500 text-brandDark font-extrabold px-6 py-4 rounded hover:bg-amber-400 active:scale-[0.98] text-xs tracking-wider uppercase text-center transition-all shadow-md flex items-center justify-center gap-2">
-                        <i className="fa-solid fa-bell"></i> Opportunities Opening Soon
-                    </motion.a>
-                    <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} id="btn-schedule" href="#schedule" onClick={(e: any) => handleSmoothScroll(e, 'schedule')} className="w-full sm:w-auto bg-brandBlue text-white font-bold px-6 py-4 rounded hover:bg-brandBlue/90 active:scale-[0.98] text-xs tracking-wider uppercase text-center transition-all shadow-md flex items-center justify-center gap-2">
-                        <i className="fa-solid fa-clock-rotate-left"></i> London 2026 Archive
-                    </motion.a>
-                    <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} id="btn-nomination" href="#awards" onClick={(e: any) => handleSmoothScroll(e, 'awards')} className="w-full sm:w-auto border border-amber-400/50 text-amber-300 bg-amber-500/10 font-bold px-6 py-4 rounded hover:bg-amber-500/20 active:scale-[0.98] text-xs tracking-wider uppercase text-center transition-all shadow-sm flex items-center justify-center gap-2">
-                        <i className="fa-solid fa-trophy text-amber-400"></i> View 2026 Awardees
-                    </motion.a>
-                </div>
             </motion.div>
 
-            {/* Right Card: Interactive Event Box */}
-            <motion.div 
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-                className="lg:col-span-5 relative"
-            >
-                <div className="relative bg-slate-900/90 border border-slate-800 rounded-2xl p-8 shadow-2xl overflow-hidden group">
-                    <div className="absolute -inset-[1px] bg-gradient-to-r from-brandBlue to-amber-500 rounded-2xl opacity-40 blur-[2px] -z-10"></div>
-                    <div className="absolute inset-0 bg-slate-950 rounded-2xl -z-10"></div>
-
-                    <div className="flex justify-between items-start border-b border-slate-800 pb-4 mb-4">
-                        <div>
-                            <span className="text-[10px] font-bold tracking-widest text-amber-400 uppercase">Upcoming Events – 2028</span>
-                            <h3 className="font-display text-lg font-bold text-white mt-0.5 uppercase tracking-tight">Ambedkar Awards 2028</h3>
-                            <p className="text-xs text-amber-300 font-semibold">Season II – The Journey Continues.</p>
-                            <p className="text-[11px] text-slate-400 mt-0.5">Dates and venue to be announced soon.</p>
-                        </div>
-                        <span className="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold px-2.5 py-1 rounded">Season II</span>
-                    </div>
-
-                    <div className="space-y-4 py-2 text-sm text-slate-200">
-                        {/* Day 1 Pillar */}
-                        <div className="flex items-start gap-3 border-b border-slate-800/60 pb-3">
-                            <span className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-amber-400 shrink-0"><i className="fa-solid fa-graduation-cap text-xs"></i></span>
-                            <div>
-                                <div className="flex items-center gap-2">
-                                    <p className="text-[10px] text-amber-400 font-bold uppercase">Academic Forum</p>
-                                    <span className="text-[9px] bg-white/10 text-slate-300 px-1.5 py-0.2 rounded font-mono">TBA</span>
-                                </div>
-                                <p className="font-semibold text-white">International Academic Conference 2028</p>
-                                <p className="text-xs text-slate-400">Call for Abstracts &amp; Research Presentations • Host Venue to Be Announced Soon</p>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                {/* Left: Official Materials (Brochure, A3 Banner, London PPTX, Poster) */}
+                <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    {/* 1. Event Brochure PDF */}
+                    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-amber-400/50 transition-all">
+                        <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                                <span className="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-lg">
+                                    <i className="fa-solid fa-file-pdf"></i>
+                                </span>
+                                <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">PDF • 0.52 MB</span>
                             </div>
+                            <h3 className="font-display text-lg font-bold text-white">2028 Event Brochure</h3>
+                            <p className="text-xs text-slate-400 leading-relaxed">
+                                Official Season II brochure covering our story, London 2026 milestone, Academic Conference, Business Summit, and Awards guidelines.
+                            </p>
                         </div>
-                        {/* Day 2 Pillar */}
-                        <div className="flex items-start gap-3 border-b border-slate-800/60 pb-3">
-                            <span className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-amber-400 shrink-0"><i className="fa-solid fa-briefcase text-xs"></i></span>
-                            <div>
-                                <div className="flex items-center gap-2">
-                                    <p className="text-[10px] text-amber-400 font-bold uppercase">Business &amp; Trade</p>
-                                    <span className="text-[9px] bg-white/10 text-slate-300 px-1.5 py-0.2 rounded font-mono">TBA</span>
-                                </div>
-                                <p className="font-semibold text-white">Global Diaspora Business Summit 2028</p>
-                                <p className="text-xs text-slate-400">Trade Partnerships, Investment Panels &amp; Social Enterprise Forums</p>
-                            </div>
-                        </div>
-                        {/* Day 3 Pillar */}
-                        <div className="flex items-start gap-3">
-                            <span className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-amber-400 shrink-0"><i className="fa-solid fa-trophy text-xs"></i></span>
-                            <div>
-                                <div className="flex items-center gap-2">
-                                    <p className="text-[10px] text-amber-400 font-bold uppercase">Gala &amp; Honors</p>
-                                    <span className="text-[9px] bg-white/10 text-slate-300 px-1.5 py-0.2 rounded font-mono">TBA</span>
-                                </div>
-                                <p className="font-semibold text-white">Awards &amp; Cultural Ceremony 2028</p>
-                                <p className="text-xs text-slate-400">Global Social Justice Honors &amp; Cultural Celebrations</p>
-                            </div>
+                        <div className="mt-5 pt-4 border-t border-slate-800 flex items-center gap-2">
+                            <a
+                                href="/pdfs/ambedkar-awards-2028-brochure.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex-1 py-2.5 px-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-brandDark font-extrabold text-xs uppercase tracking-wider text-center transition-colors"
+                            >
+                                View PDF
+                            </a>
+                            <a
+                                href="/pdfs/ambedkar-awards-2028-brochure.pdf"
+                                download="Vishwa-Leader-Ambedkar-Awards-2028-Brochure.pdf"
+                                className="py-2.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold text-xs uppercase tracking-wider transition-colors"
+                                title="Download Brochure PDF"
+                            >
+                                <i className="fa-solid fa-download"></i>
+                            </a>
                         </div>
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-slate-800 text-xs text-slate-400 flex justify-between items-center">
-                        <span><strong>Director:</strong> Shirish B. Ramteke</span>
-                        <a href="#opportunities" className="text-amber-400 font-bold hover:underline">Opportunities &rarr;</a>
+                    {/* 2. A3 Event Banner PDF */}
+                    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-brandBlue/60 transition-all">
+                        <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                                <span className="w-11 h-11 rounded-xl bg-brandBlue/20 border border-brandBlue/40 text-blue-400 flex items-center justify-center text-lg">
+                                    <i className="fa-solid fa-image"></i>
+                                </span>
+                                <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">A3 PDF • 10.2 MB</span>
+                            </div>
+                            <h3 className="font-display text-lg font-bold text-white">A3 Event Banner 2028</h3>
+                            <p className="text-xs text-slate-400 leading-relaxed">
+                                High-resolution A3 print-ready event banner for Vishwa Leader Dr. B. R. Ambedkar International Awards 2028 with enquiry &amp; office details.
+                            </p>
+                        </div>
+                        <div className="mt-5 pt-4 border-t border-slate-800 flex items-center gap-2">
+                            <a
+                                href="/pdfs/ambedkar-awards-2028-a3-banner.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex-1 py-2.5 px-3 rounded-lg bg-brandBlue hover:bg-blue-600 text-white font-extrabold text-xs uppercase tracking-wider text-center transition-colors"
+                            >
+                                View A3 Banner
+                            </a>
+                            <a
+                                href="/pdfs/ambedkar-awards-2028-a3-banner.pdf"
+                                download="Vishwa-Leader-Ambedkar-Awards-2028-A3-Banner.pdf"
+                                className="py-2.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold text-xs uppercase tracking-wider transition-colors"
+                                title="Download A3 Banner PDF"
+                            >
+                                <i className="fa-solid fa-download"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    {/* 3. London Event Key Moments PPT Slides */}
+                    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-purple-500/50 transition-all">
+                        <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                                <span className="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-400 flex items-center justify-center text-lg">
+                                    <i className="fa-solid fa-file-powerpoint"></i>
+                                </span>
+                                <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">PPTX • 99 Slides</span>
+                            </div>
+                            <h3 className="font-display text-lg font-bold text-white">London Event Photo Slides</h3>
+                            <p className="text-xs text-slate-400 leading-relaxed">
+                                Official PowerPoint presentation (94.9 MB) highlighting the key moments, awardees, and ceremonies from the London event.
+                            </p>
+                        </div>
+                        <div className="mt-5 pt-4 border-t border-slate-800 flex items-center gap-2">
+                            <a
+                                href="/downloads/london-2026-photo-slides.pptx"
+                                download="London-Event-Key-Moments-Photo-Slides.pptx"
+                                className="flex-1 py-2.5 px-3 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs uppercase tracking-wider text-center transition-colors flex items-center justify-center gap-2"
+                            >
+                                <i className="fa-solid fa-download"></i> Download PPT Slides
+                            </a>
+                        </div>
+                    </div>
+
+                    {/* 4. Mahaparinirvan Diwas Poster PDF */}
+                    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-emerald-500/50 transition-all">
+                        <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                                <span className="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-lg">
+                                    <i className="fa-solid fa-scroll"></i>
+                                </span>
+                                <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full">PDF • 0.22 MB</span>
+                            </div>
+                            <h3 className="font-display text-lg font-bold text-white">Mahaparinirvan Diwas Poster</h3>
+                            <p className="text-xs text-slate-400 leading-relaxed">
+                                Commemorative 6 December tribute poster honouring Dr. Bhimrao Ramji Ambedkar — Architect of the Indian Constitution.
+                            </p>
+                        </div>
+                        <div className="mt-5 pt-4 border-t border-slate-800 flex items-center gap-2">
+                            <a
+                                href="/pdfs/mahaparinirvan-diwas-poster.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex-1 py-2.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs uppercase tracking-wider text-center transition-colors"
+                            >
+                                View Poster
+                            </a>
+                            <a
+                                href="/pdfs/mahaparinirvan-diwas-poster.pdf"
+                                download="Mahaparinirvan-Diwas-Poster.pdf"
+                                className="py-2.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold text-xs uppercase tracking-wider transition-colors"
+                                title="Download Poster PDF"
+                            >
+                                <i className="fa-solid fa-download"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
-            </motion.div>
+
+                {/* Right: Google Form Registration Link & Clearly Visible QR Code */}
+                <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 via-slate-900 to-brandDark border border-amber-500/40 rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-between text-center shadow-2xl">
+                    <div className="space-y-2">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[10px] font-black uppercase tracking-widest">
+                            <i className="fa-solid fa-qrcode"></i> Scan or Click to Register
+                        </span>
+                        <h3 className="font-display text-xl sm:text-2xl font-black text-white">
+                            2028 Event Registration Form
+                        </h3>
+                        <p className="text-xs text-slate-300 max-w-sm mx-auto leading-relaxed">
+                            Scan the QR code with your phone camera or click the button below to open the official Google Form registration.
+                        </p>
+                    </div>
+
+                    <a
+                        href="https://docs.google.com/forms/d/e/1FAIpQLSdOnFVlpSsIoCoX8evLcoThh9CKSQVTcf98T5f126_8GUhiiA/viewform?usp=header"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="my-5 w-72 sm:w-80 aspect-[4/5] bg-white rounded-2xl shadow-xl border-4 border-amber-400/80 overflow-hidden hover:scale-[1.02] transition-transform flex items-center justify-center"
+                        title="Click to open Registration Google Form"
+                    >
+                        <img
+                            src="/assets/images/vishwa_leader_awards_2028_qr.png"
+                            alt="QR Code for Vishwa Leader Dr. B. R. Ambedkar International Awards 2028 Registration"
+                            className="w-full h-full object-contain scale-[1.12]"
+                        />
+                    </a>
+
+                    <div className="w-full space-y-3">
+                        <a
+                            href="https://docs.google.com/forms/d/e/1FAIpQLSdOnFVlpSsIoCoX8evLcoThh9CKSQVTcf98T5f126_8GUhiiA/viewform?usp=header"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="w-full py-3.5 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-brandDark font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-lg flex items-center justify-center gap-2"
+                        >
+                            <i className="fa-solid fa-up-right-from-square"></i>
+                            Open Registration Form
+                        </a>
+                        <a
+                            href="https://docs.google.com/forms/d/e/1FAIpQLSdOnFVlpSsIoCoX8evLcoThh9CKSQVTcf98T5f126_8GUhiiA/viewform?usp=header"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block text-[11px] text-amber-300/90 hover:text-amber-200 underline break-all"
+                        >
+                            docs.google.com/forms/.../viewform
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -547,16 +727,16 @@ export default function HomeClientPage() {
                     whileInView={{ opacity: 1, y: 0 }} 
                     viewport={{ once: true }} 
                     transition={{ duration: 0.5, delay: 0.25 }}
-                    className="relative bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-purple-500/60 hover:shadow-xl hover:shadow-purple-500/10 transition-all group"
+                    className="relative bg-slate-900/80 border border-purple-500/40 rounded-2xl p-6 flex flex-col justify-between hover:border-purple-400 hover:shadow-xl hover:shadow-purple-500/10 transition-all group"
                 >
                     <div className="space-y-4">
                         <div className="flex justify-between items-start">
                             <div className="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
                                 <i className="fa-solid fa-ticket"></i>
                             </div>
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-400/15 text-amber-300 border border-amber-400/40 animate-pulse">
-                                <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                                COMING SOON
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-400/40">
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                OPEN NOW
                             </span>
                         </div>
                         <div>
@@ -564,13 +744,20 @@ export default function HomeClientPage() {
                                 Registrations
                             </h3>
                             <p className="text-xs text-slate-400 mt-2 leading-relaxed">
-                                Early-bird delegate registrations, VIP guest passes, and academic attendee admissions for the 2028 multi-day international schedule.
+                                Delegate registrations, nominations, and participation inquiries for the Vishwa Leader Dr. B. R. Ambedkar International Awards 2028.
                             </p>
                         </div>
                     </div>
                     <div className="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 font-medium">
-                        <span className="text-[11px] text-purple-400/90 font-bold">Delegate Passes</span>
-                        <span className="text-[10px] font-bold text-amber-300 uppercase">COMING SOON</span>
+                        <a
+                            href="https://docs.google.com/forms/d/e/1FAIpQLSdOnFVlpSsIoCoX8evLcoThh9CKSQVTcf98T5f126_8GUhiiA/viewform?usp=header"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-amber-300 hover:text-amber-200 font-bold uppercase tracking-wider text-[11px]"
+                        >
+                            Register via Google Form <i className="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <a href="#event-materials" onClick={(e: any) => handleSmoothScroll(e, 'event-materials')} className="text-[10px] font-bold text-purple-300 hover:underline uppercase">QR Code</a>
                     </div>
                 </motion.div>
 
@@ -795,28 +982,37 @@ export default function HomeClientPage() {
                 </p>
             </motion.div>
 
-            {/* Photo Shortlist Notice Banner */}
+            {/* London Event Key Moments PPT Slides Banner */}
             <motion.div 
                 initial={{ opacity: 0, y: 15 }} 
                 whileInView={{ opacity: 1, y: 0 }} 
                 viewport={{ once: true }} 
                 transition={{ duration: 0.5 }}
-                className="max-w-4xl mx-auto mb-12 bg-amber-50 border border-amber-200/80 rounded-2xl p-5 md:p-6 flex flex-col sm:flex-row items-center gap-4 text-amber-950 shadow-sm"
+                className="max-w-4xl mx-auto mb-12 bg-amber-50 border border-amber-200/80 rounded-2xl p-5 md:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-amber-950 shadow-sm"
             >
-                <div className="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-700 flex items-center justify-center shrink-0 text-xl border border-amber-500/30">
-                    <i className="fa-solid fa-camera-retro"></i>
-                </div>
-                <div className="text-center sm:text-left space-y-1">
-                    <div className="flex items-center justify-center sm:justify-start gap-2">
-                        <span className="text-[10px] font-black uppercase tracking-wider bg-amber-200/80 text-amber-900 px-2.5 py-0.5 rounded">
-                            Notice
-                        </span>
-                        <span className="text-xs font-bold text-amber-900">London 2026 Event Media</span>
+                <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                    <div className="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-700 flex items-center justify-center shrink-0 text-xl border border-amber-500/30">
+                        <i className="fa-solid fa-file-powerpoint"></i>
                     </div>
-                    <p className="text-xs sm:text-sm text-amber-950 leading-relaxed font-medium">
-                        The London 2026 photographs are currently being shortlisted. We will share the selected photographs shortly for uploading to the website.
-                    </p>
+                    <div className="space-y-1">
+                        <div className="flex items-center justify-center sm:justify-start gap-2">
+                            <span className="text-[10px] font-black uppercase tracking-wider bg-emerald-200/80 text-emerald-900 px-2.5 py-0.5 rounded">
+                                Available Now
+                            </span>
+                            <span className="text-xs font-bold text-amber-900">London 2026 Event Media</span>
+                        </div>
+                        <p className="text-xs sm:text-sm text-amber-950 leading-relaxed font-medium">
+                            Download the official PPT slides (99 slides) highlighting the key moments of the London event.
+                        </p>
+                    </div>
                 </div>
+                <a
+                    href="/downloads/london-2026-photo-slides.pptx"
+                    download="London-Event-Key-Moments-Photo-Slides.pptx"
+                    className="shrink-0 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs uppercase tracking-wider transition-colors flex items-center gap-2 shadow-sm"
+                >
+                    <i className="fa-solid fa-download"></i> Download PPTX
+                </a>
             </motion.div>
 
             {/* Timeline / Cards Layout */}

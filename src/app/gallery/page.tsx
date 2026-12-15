@@ -76,22 +76,31 @@ export default function GalleryPage() {
         {/* Gallery Image Grid */}
         <main className="flex-grow w-full pb-32 pt-16">
           <section className="max-w-7xl mx-auto px-6">
-            {/* London 2026 Shortlist Notice Banner */}
-            <div className="mb-12 bg-amber-50 border border-amber-200/80 rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-4 text-amber-950 shadow-sm">
-                <div className="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-700 flex items-center justify-center shrink-0 text-xl border border-amber-500/30">
-                    <i className="fa-solid fa-camera-retro"></i>
-                </div>
-                <div className="text-center sm:text-left space-y-1">
-                    <div className="flex items-center justify-center sm:justify-start gap-2">
-                        <span className="text-[10px] font-black uppercase tracking-wider bg-amber-200/80 text-amber-900 px-2.5 py-0.5 rounded">
-                            Official Update
-                        </span>
-                        <span className="text-xs font-bold text-amber-900">London 2026 Gallery Shortlist</span>
+            {/* London 2026 Photo Slides Banner */}
+            <div className="mb-12 bg-amber-50 border border-amber-200/80 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-amber-950 shadow-sm">
+                <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                    <div className="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-700 flex items-center justify-center shrink-0 text-xl border border-amber-500/30">
+                        <i className="fa-solid fa-file-powerpoint"></i>
                     </div>
-                    <p className="text-xs sm:text-sm text-amber-950 leading-relaxed font-medium">
-                        The London 2026 photographs are currently being shortlisted. We will share the selected photographs shortly for uploading to the website.
-                    </p>
+                    <div className="space-y-1">
+                        <div className="flex items-center justify-center sm:justify-start gap-2">
+                            <span className="text-[10px] font-black uppercase tracking-wider bg-emerald-200/80 text-emerald-900 px-2.5 py-0.5 rounded">
+                                Available Now
+                            </span>
+                            <span className="text-xs font-bold text-amber-900">London 2026 Key Moments</span>
+                        </div>
+                        <p className="text-xs sm:text-sm text-amber-950 leading-relaxed font-medium">
+                            Download the official PPT slides (99 slides) highlighting the key moments of the London event.
+                        </p>
+                    </div>
                 </div>
+                <a
+                    href="/downloads/london-2026-photo-slides.pptx"
+                    download="London-Event-Key-Moments-Photo-Slides.pptx"
+                    className="shrink-0 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs uppercase tracking-wider transition-colors flex items-center gap-2 shadow-sm"
+                >
+                    <i className="fa-solid fa-download"></i> Download PPTX
+                </a>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">

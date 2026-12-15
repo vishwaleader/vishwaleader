@@ -30,7 +30,7 @@ export default function Preloader({ loading = true, onFadeComplete, isComingSoon
 
   return (
     <div
-      className={`fixed top-0 left-0 w-[100vw] h-[100vh] z-[10000] flex flex-col items-center justify-center bg-white transition-opacity duration-600 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+      className={`fixed top-0 left-0 w-[100vw] h-[100vh] z-[10000] flex flex-col items-center justify-center bg-white will-change-[opacity] transition-opacity duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${
         fadingOut ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
