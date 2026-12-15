@@ -572,7 +572,7 @@ export default function AdminClientPage() {
                         <h3 className="!text-slate-800">Need Help?</h3>
                     </div>
                     <div className='line-wh'></div>
-                    <button type="button" onClick={() => alert('Support can be reached at: support@vishwaleader.com')} className='b-support'>Contact Support</button>
+                    <button type="button" onClick={() => window.location.href = '/support'} className='b-support'>Contact Support</button>
                     <button type="button" onClick={() => window.location.href = '/auth/member'} className='b-support'>Login as Member</button>
                 </div>
             </div>

@@ -3203,7 +3203,7 @@ export default function MemberClientPage() {
                         <h3>Need Help?</h3>
                     </div>
                     <div className='line-wh'></div>
-                    <button type="button" onClick={() => alert('Support can be reached at: support@vishwaleader.com')} className='b-support'>Contact Support</button>
+                    <button type="button" onClick={() => window.location.href = '/support'} className='b-support'>Contact Support</button>
                     <button type="button" onClick={() => window.location.href = '/auth/admin'} className='b-support'>Login as Team</button>
                     <div className='line-wh'></div>
                     <button type="button" onClick={() => { setAuthMode(authMode === 'login' ? 'signup' : 'login'); setIsInfoOpen(false); }} className='b-cta'>
