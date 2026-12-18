@@ -196,22 +196,6 @@ export default function MovingPhotoGallery() {
             </Link>
           </motion.div>
         </div>
-
-        {/* Shortlist Notice Callout */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="mt-8 bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 md:p-5 flex flex-col sm:flex-row items-center gap-3.5 text-slate-300"
-        >
-          <div className="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-400 flex items-center justify-center shrink-0">
-            <Camera className="w-5 h-5" />
-          </div>
-          <p className="text-xs sm:text-sm text-center sm:text-left leading-relaxed">
-            <strong className="text-amber-300 font-bold">Shortlist in Progress:</strong> The London 2026 photographs are currently being shortlisted. We will share the selected photographs shortly for uploading to the website.
-          </p>
-        </motion.div>
       </div>
 
       {/* Continuously Moving & Interactive Carousel */}
