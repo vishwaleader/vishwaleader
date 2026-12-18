@@ -21,10 +21,19 @@ interface GalleryItem {
 }
 
 const galleryItems: GalleryItem[] = galleryDataRaw as GalleryItem[];
+const categories = ["All", ...Array.from(new Set(galleryItems.map((item) => item.category)))];
 
 export default function GalleryPage() {
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [visibleCount, setVisibleCount] = useState<number>(48);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
+
+  const filteredItems =
+    selectedCategory === "All"
+      ? galleryItems
+      : galleryItems.filter((item) => item.category === selectedCategory);
+  const displayedItems = filteredItems.slice(0, visibleCount);
 
   useEffect(() => {
     setTimeout(() => {
@@ -39,14 +48,14 @@ export default function GalleryPage() {
       if (e.key === "Escape") {
         setLightboxIndex(null);
       } else if (e.key === "ArrowLeft") {
-        setLightboxIndex((prev) => (prev !== null ? (prev - 1 + galleryItems.length) % galleryItems.length : null));
+        setLightboxIndex((prev) => (prev !== null ? (prev - 1 + filteredItems.length) % filteredItems.length : null));
       } else if (e.key === "ArrowRight") {
-        setLightboxIndex((prev) => (prev !== null ? (prev + 1) % galleryItems.length : null));
+        setLightboxIndex((prev) => (prev !== null ? (prev + 1) % filteredItems.length : null));
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [lightboxIndex]);
+  }, [lightboxIndex, filteredItems.length]);
 
   if (loading) return <Preloader />;
 
@@ -103,8 +112,34 @@ export default function GalleryPage() {
                 </a>
             </div>
 
+            {/* Category Filter Tabs */}
+            <div className="mb-8 flex flex-wrap items-center gap-2">
+              {categories.map((cat) => {
+                const count = cat === "All" ? galleryItems.length : galleryItems.filter((i) => i.category === cat).length;
+                const active = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategory(cat);
+                      setVisibleCount(48);
+                      setLightboxIndex(null);
+                    }}
+                    className={`px-4 py-2 rounded-full text-xs font-bold transition-all border ${
+                      active
+                        ? "bg-brandBlue text-white border-brandBlue shadow-sm"
+                        : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                    }`}
+                  >
+                    {cat} ({count})
+                  </button>
+                );
+              })}
+            </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-              {galleryItems.map((item, idx) => (
+              {displayedItems.map((item, idx) => (
                 <motion.div 
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -130,11 +165,23 @@ export default function GalleryPage() {
                   
                   {/* Clean Bottom Info */}
                   <div className="p-4 flex flex-col flex-grow items-center justify-center">
-                    <span className="text-[14px] font-medium text-slate-800">{item.category}</span>
+                    <span className="text-[14px] font-medium text-slate-800 text-center">{item.category}</span>
                   </div>
                 </motion.div>
               ))}
             </div>
+
+            {visibleCount < filteredItems.length && (
+              <div className="mt-12 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + 48)}
+                  className="px-6 py-3 rounded-xl bg-brandBlue hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider shadow-md transition-all"
+                >
+                  Load More Photos ({filteredItems.length - visibleCount} remaining)
+                </button>
+              </div>
+            )}
           </section>
         </main>
 
@@ -145,7 +192,7 @@ export default function GalleryPage() {
       </div>
 
       {/* Simple Fullscreen Lightbox Modal */}
-      {lightboxIndex !== null && galleryItems[lightboxIndex] && typeof document !== 'undefined' && createPortal(
+      {lightboxIndex !== null && filteredItems[lightboxIndex] && typeof document !== 'undefined' && createPortal(
         <div className="fixed inset-0 z-[999999] bg-black flex items-center justify-center">
           <button 
             onClick={() => {
@@ -159,7 +206,7 @@ export default function GalleryPage() {
           <button
             onClick={(e) => {
               e.stopPropagation();
-              setLightboxIndex((prev) => (prev !== null ? (prev - 1 + galleryItems.length) % galleryItems.length : null));
+              setLightboxIndex((prev) => (prev !== null ? (prev - 1 + filteredItems.length) % filteredItems.length : null));
             }}
             className="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:text-gray-300 focus:outline-none p-3 bg-black/40 hover:bg-black/60 rounded-full transition-colors z-10"
             aria-label="Previous image"
@@ -169,7 +216,7 @@ export default function GalleryPage() {
           <button
             onClick={(e) => {
               e.stopPropagation();
-              setLightboxIndex((prev) => (prev !== null ? (prev + 1) % galleryItems.length : null));
+              setLightboxIndex((prev) => (prev !== null ? (prev + 1) % filteredItems.length : null));
             }}
             className="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:text-gray-300 focus:outline-none p-3 bg-black/40 hover:bg-black/60 rounded-full transition-colors z-10"
             aria-label="Next image"
@@ -177,8 +224,8 @@ export default function GalleryPage() {
             <ChevronRight className="size-8" />
           </button>
           <img 
-            src={galleryItems[lightboxIndex].src} 
-            alt="Fullscreen" 
+            src={filteredItems[lightboxIndex].src} 
+            alt={filteredItems[lightboxIndex].title || "Fullscreen"} 
             className="max-w-full max-h-full object-contain" 
           />
         </div>,
